@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M.Ashir – Web Developer & Front-End Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F1FF; --surface:#FFFFFF; --ink:#1A1446; --muted:#58547F;
+  --accent:#3D3BF3; --accent-ink:#FFFFFF; --sun:#FFD84D; --line:#D9D5F5;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14112E; --surface:#1E1A45; --ink:#F1EFFF; --muted:#ABA6D6;
+    --accent:#8E8CFF; --accent-ink:#14112E; --sun:#FFD84D; --line:#34306A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14112E; --surface:#1E1A45; --ink:#F1EFFF; --muted:#ABA6D6;
+  --accent:#8E8CFF; --accent-ink:#14112E; --sun:#FFD84D; --line:#34306A;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:1.05rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.2rem;text-decoration:none}
+nav a{margin-left:1.4rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:3rem 0 5rem}
+.hero p.role{font-size:1.2rem;color:var(--muted);margin:0 0 .5rem}
+.name{
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-size:clamp(4rem,18vw,12rem);line-height:.9;margin:0;letter-spacing:-.03em;
+  font-weight:var(--w,800);font-variation-settings:"opsz" 96;
+  transition:font-weight .15s;
+}
+.name span{background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 92%,transparent 92%)}
+.hero h1{margin:0}
+.lede{max-width:34rem;margin:1.8rem 0 2rem;font-size:1.2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.play{margin-top:2.5rem;display:flex;align-items:center;gap:1rem;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+.play input{accent-color:var(--accent);width:200px;max-width:100%}
+
+/* sections */
+section{padding:4rem 0;border-top:1px solid var(--line)}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2rem,5vw,3rem);margin:0 0 1.5rem;letter-spacing:-.02em;line-height:1.1}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem}
+.skill:nth-child(2){border-radius:18px 18px 18px 4px}
+.skill:nth-child(3){border-radius:4px 18px 18px 18px}
+.skill h3{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 .3rem;font-size:1.4rem}
+.skill p{margin:0;color:var(--muted);font-size:.98rem}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:1rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;padding:0;list-style:none}
+.tags li{padding:.4rem 1rem;border:1.5px solid var(--ink);border-radius:999px;font-weight:500;font-size:.95rem}
+
+.about{max-width:40rem}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.proj{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.6rem;min-height:150px;color:var(--muted);transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--accent);transform:translateY(-3px)}
+.proj .go{display:block;margin-top:1rem;color:var(--accent);font-weight:600}
+.proj strong{display:block;color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;margin-bottom:.3rem}
+
+.contact{text-align:left}
+.contact a.mail{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.4rem,5vw,2.4rem);font-weight:700;color:var(--accent);word-break:break-word}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+
+/* the one entrance */
+@media (prefers-reduced-motion:no-preference){
+  .name{animation:weight 1.2s ease-out}
+  @keyframes weight{from{font-weight:200}to{font-weight:var(--w,800)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){nav a{margin-left:.9rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">M.Ashir</a>
+    <nav aria-label="Main">
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <p class="role">Web developer &amp; front-end maker</p>
+      <h1 class="name" id="name"><span>M.Ashir</span></h1>
+      <p class="lede">I build fast, clean, responsive websites that look good and are easy to use on any screen.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <label class="play">Try it: change the weight of my name
+        <input type="range" id="weight" min="200" max="800" value="800" aria-label="Font weight of the name">
+      </label>
+    </div>
+
+    <section id="skills">
+      <h2>What I do</h2>
+      <div class="skills">
+        <div class="skill"><h3>Web development</h3><p>Websites and web apps built from the ground up, from layout to working features.</p><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill"><h3>Front-end making</h3><p>Turning designs into pixel-clean interfaces with smooth, thoughtful interaction.</p><div class="bar"><i style="width:92%"></i></div></div>
+        <div class="skill"><h3>Responsive design</h3><p>Pages that adapt from a small phone to a wide desktop without breaking.</p><div class="bar"><i style="width:88%"></i></div></div>
+      </div>
+      <ul class="tags" aria-label="Tools">
+        <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive layouts</li><li>Git</li><li>Python</li><li>Excel</li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p class="about">I'm Ashir, a web developer who loves the front end: the part people actually see and touch. I care about clear structure, readable code and interfaces that feel quick.</p>
+    </section>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <div class="projects">
+        <a class="proj" href="https://insan123ai.github.io/coffie-shop/" target="_blank" rel="noopener"><strong>Shanahan’s Famous Coffee</strong>A coffee shop website with a menu, photo gallery and visit details, built to be easy to read on any screen.<span class="go">View site</span></a>
+        <a class="proj" href="https://insan123ai.github.io/ash-skills/" target="_blank" rel="noopener"><strong>Ash Skills</strong>A personal skills page covering Python, Excel spreadsheets and gaming, with a game picker and code samples.<span class="go">View site</span></a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let's build something</h2>
+      <p>Have a project or an idea? Message me on social media and tell me what you need.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.tiktok.com/@ashir.12301" target="_blank" rel="noopener">TikTok @ashir.12301</a>
+        <a class="btn ghost" href="https://www.instagram.com/ashir.12301" target="_blank" rel="noopener">Instagram @ashir.12301</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr">2026</span> M.Ashir. Built by hand with HTML, CSS and JavaScript.</footer>
+</div>
+<script>
+  var w=document.getElementById('weight'),n=document.getElementById('name');
+  w.addEventListener('input',function(){n.style.setProperty('--w',w.value)});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
